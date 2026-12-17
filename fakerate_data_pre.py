@@ -146,11 +146,15 @@ for path in paths:
 # systematic variations (bkg.cc 가 FR_<name> 으로 읽어서 uncertainty 로 전파)
 #   PromptUp/Down  : prompt subtraction normalization ±PROMPT_UNC
 #   AwayJetPt30/60 : FR 측정 영역의 away jet pT 컷 변형 (fake 출력에 있을 때만)
+#   AwayJetPt20, AwayJetB : the D24B production only (AN-25-154 MotherJetPt down for muons; RequireHeavyTag with the
+#                  away jet UParT-medium tagged). Written for review; FR_syst and bkg.cc's fixed list leave them out.
 variations = {}
 variations["FR_PromptUp"], _ = build_fr("FR_PromptUp", sf=1.0 + PROMPT_UNC)
 variations["FR_PromptDown"], _ = build_fr("FR_PromptDown", sf=1.0 - PROMPT_UNC)
 variations["FR_AwayJetPt30"], _ = build_fr("FR_AwayJetPt30", syst="AwayJetPt30")
 variations["FR_AwayJetPt60"], _ = build_fr("FR_AwayJetPt60", syst="AwayJetPt60")
+variations["FR_AwayJetPt20"], _ = build_fr("FR_AwayJetPt20", syst="AwayJetPt20")
+variations["FR_AwayJetB"], _ = build_fr("FR_AwayJetB", syst="AwayJetB")
 
 
 # -------------------------------------------------------------------
